@@ -1,0 +1,43 @@
+{
+  "vars": {
+    "match_date": "2026-03-02"
+  },
+  "default_headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/145.0.0.0 Mobile Safari/537.36",
+    "Accept-Language": "en-GB,en;q=0.8"
+  },
+  "steps": [
+    {
+      "id": "site_home",
+      "url": "https://httpbin.org/anything/home",
+      "headers": {
+        "Referer": "https://www.google.com/"
+      }
+    },
+    {
+      "id": "matches_api",
+      "url": "https://httpbin.org/anything/api/matches/{{vars.match_date}}/1",
+      "headers": {
+        "Origin": "{{site_home.url}}",
+        "Referer": "{{site_home.url}}",
+        "X-Home-Status": "{{site_home.status_code}}"
+      }
+    },
+    {
+      "id": "redirect_source",
+      "url": "https://httpbin.org/redirect-to",
+      "params": {
+        "url": "https://httpbin.org/anything/final"
+      },
+      "allow_redirects": false
+    },
+    {
+      "id": "redirect_target",
+      "url": "{{redirect_source.headers.Location}}",
+      "headers": {
+        "Referer": "{{redirect_source.url}}",
+        "X-From-Step": "{{redirect_source.status_code}}"
+      }
+    }
+  ]
+}

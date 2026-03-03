@@ -106,6 +106,40 @@ Once the server is running, you can access it locally by navigating to:
 
 `http://localhost:4242`
 
+## Running Chained HTTP Requests (debug utility)
+
+This repository also includes a standalone Python utility:
+
+`request_chain_runner.py`
+
+It executes HTTP requests step-by-step from a JSON config, saves each response
+body and metadata (including headers), and lets you reuse values from previous
+steps in later requests.
+
+### Quick start
+
+```bash
+python3 request_chain_runner.py --config request_chain.example.json --output ./request_chain_output
+```
+
+### Placeholder format
+
+You can reference data from earlier steps with:
+
+`{{step_id.path.to.value}}`
+
+Examples:
+
+- `{{site_home.status_code}}`
+- `{{site_home.url}}`
+- `{{redirect_source.headers.Location}}`
+
+### Notes
+
+- Use this utility only on APIs/sites you are authorized to test.
+- Cookies are persisted automatically across steps via a single session.
+- Use `allow_redirects: false` in a step if you need to inspect a 301/302 Location header manually.
+
 ### EPG for TV Guide Information
 
 The EPG URLs are embedded directly within the playlists. If you'd prefer to manually add the EPG guide, you can find the relevant URLs for each service on
