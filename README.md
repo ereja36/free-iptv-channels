@@ -106,6 +106,91 @@ Once the server is running, you can access it locally by navigating to:
 
 `http://localhost:4242`
 
+## Running Chained HTTP Requests (debug utility)
+
+This repository also includes a standalone Python utility:
+
+`request_chain_runner.py`
+
+It executes HTTP requests step-by-step from a JSON config, saves each response
+body and metadata (including headers), and lets you reuse values from previous
+steps in later requests.
+
+### Quick start
+
+```bash
+python3 request_chain_runner.py --config request_chain.example.json --output ./request_chain_output
+```
+
+### Placeholder format
+
+You can reference data from earlier steps with:
+
+`{{step_id.path.to.value}}`
+
+Examples:
+
+- `{{site_home.status_code}}`
+- `{{site_home.url}}`
+- `{{redirect_source.headers.Location}}`
+
+### Notes
+
+- Use this utility only on APIs/sites you are authorized to test.
+- Cookies are persisted automatically across steps via a single session.
+- Use `allow_redirects: false` in a step if you need to inspect a 301/302 Location header manually.
+
+## Flask Live Web Player (Pydroid 3 / Termux / VLC)
+
+This repository includes a local Flask app:
+
+`flask_live_player.py`
+
+It provides a personalized web page where you can:
+
+- paste a stream URL (m3u8/media),
+- optionally set Referer / Origin / User-Agent / extra headers,
+- play the stream in browser using HLS.js,
+- copy a proxy URL and open it in VLC (Open Network Stream).
+
+### Install dependencies
+
+```bash
+python3 -m pip install -r requirements-python.txt
+```
+
+### Run
+
+```bash
+python3 flask_live_player.py --host 0.0.0.0 --port 8080
+```
+
+Open:
+
+`http://127.0.0.1:8080/?name=Player-i-Yt`
+
+### Termux quick steps
+
+```bash
+pkg update
+pkg install python git
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements-python.txt
+python3 flask_live_player.py --host 0.0.0.0 --port 8080
+```
+
+### Pydroid 3 quick steps
+
+1. Install Pydroid 3 + pip plugin.
+2. In terminal:
+   - `pip install -r requirements-python.txt`
+   - `python flask_live_player.py --host 0.0.0.0 --port 8080`
+3. Open browser at `http://127.0.0.1:8080`.
+
+### Important
+
+Use this player only with streams/endpoints you are authorized to access.
+
 ### EPG for TV Guide Information
 
 The EPG URLs are embedded directly within the playlists. If you'd prefer to manually add the EPG guide, you can find the relevant URLs for each service on
